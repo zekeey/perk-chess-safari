@@ -130,7 +130,7 @@ const isBerserkerFulfilled = (userName, game) => {
 }
 // UltraBullet, Bullet, Blitz, Rapid, Classical, Default
 const isGladiatorFulfilled = (gameType) => {
-  let bonus = 0;
+  let bonus;
   switch (gameType) {
     case 'UltraBullet': 
       bonus = calculateRandomBonus(16, 18);
@@ -420,7 +420,7 @@ const isVersatilityFulfilled = async (game) => {
     playedOpenings.push(opening);
     await setPlayedOpenings(playedOpenings);
 
-    let bonus = 0;
+    let bonus;
     if (playedOpenings.length <= 2) {
       bonus = calculateRandomBonus(1, 2);
 
@@ -551,7 +551,7 @@ const containsEndgame = (moves) => {
   const chess = new Chess();
   
   console.log("Checking endgame condition for moves:");
-  return moves.some((move, index) => {
+  return moves.some((move) => {
       chess.move(move.notation.notation);
       const fen = chess.fen();
       const material = calculateEndgameMaterialFromFEN(fen);

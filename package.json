@@ -10,7 +10,7 @@
   },
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -18,7 +18,9 @@
     "watch": "node scripts/build.mjs --watch",
     "app": "scripts/build-app.sh Debug",
     "app:release": "scripts/build-app.sh Release",
-    "test:webkit": "scripts/test-webkit.sh"
+    "test:webkit": "scripts/test-webkit.sh",
+    "lint": "eslint .",
+    "test": "vitest run"
   },
   "dependencies": {
     "@mliebelt/pgn-parser": "^1.4.15",
@@ -27,6 +29,11 @@
     "toastify-js": "^1.12.0"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2"
+    "@eslint/js": "^10.0.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "jsdom": "^31.3.0",
+    "vitest": "^5.1.2"
   }
 }
