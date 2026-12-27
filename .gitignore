@@ -1,8 +1,12 @@
-build-chrome
-build-firefox
-build
-node_modules
-.DS_Store
-.aider*
+# Build output
+build/
+dist/
+
+# Xcode per-user state
+xcuserdata/
+*.xcuserstate
+
+# Dependencies and local files
+node_modules/
 .env
-dist
+.DS_Store

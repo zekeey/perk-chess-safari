@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perk Gradient Preview</title>
+    <style>
+        body {
+            font-family: Roboto, sans-serif;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+            transition: background 0.5s ease;
+        }
+        .perk-box-container {
+            margin-top: 52px;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .perk-box {
+            width: 250px;
+            height: 150px;
+            margin: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+        }
+        .perk-box img {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 10px;
+        }
+        #berserker {
+            background: linear-gradient(to right, #8b0000, #ff0000);
+        }
+        #bongcloud {
+            background: linear-gradient(to right, #a18cd1, #fbc2eb);
+        }
+        #hue-master {
+            background: linear-gradient(to right, #43cea2, #185a9d);
+        }
+        #gambiteer {
+            background: linear-gradient(to right, #4a148c, #880e4f);
+        }
+        #endgame-specialist {
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+        }
+        #hot-streak {
+            background: linear-gradient(to right, #f12711, #f5af19);
+        }
+        #gladiator {
+            background: linear-gradient(to right, #434343, #000000);
+        }
+        #equalizer {
+            background: linear-gradient(to right, #1b5e20, #4a9e4d);
+        }
+        #rivalry {
+            background: linear-gradient(to right, #7f1d1d, #c0392b);
+        }
+        #preparation {            
+            background: linear-gradient(to right, #093a5e, #0077b6); /* Dark blue to bright blue */
+        }
+        #opportunist {
+            background: linear-gradient(to right, #daa520, #b8860b);
+        }
+        #second-wind {
+            background: linear-gradient(to right, #007a7e, #009688); 
+        }
+        #versatility {
+            background: linear-gradient(to right, #8e44ad, #f39c12); 
+        }
+        #knight-moves {
+            background: linear-gradient(to right, #0b3d91, #6a1b9a);
+        }
+        #fianchetto {
+            background: linear-gradient(to right, #18371e, #6b8e23);
+        }
+        #aggression {
+            background: linear-gradient(to right, #d50000, #ff6f00); 
+        }
+        #kings-gambit {
+            background: linear-gradient(to right, #a50034, #88113f);
+        }
+        .mode-switch {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            z-index: 10;
+            display: flex;
+            gap: 10px;
+        }
+        .mode-switch button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .mode-switch button.light {
+            background-color: #f0f0f0;
+        }
+        .mode-switch button.dark {
+            background-color: #333;
+            color: white;
+        }
+        .mode-switch button.image {
+            background-color: #ff6f61;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="mode-switch">
+        <button class="light" onclick="setLightMode()">Light Mode</button>
+        <button class="dark" onclick="setDarkMode()">Dark Mode</button>
+        <button class="image" onclick="setImageMode()">Background Image</button>
+    </div>
+    <div class="perk-box-container">
+        <div class="perk-box" id="berserker"><img src="../src/imgs/berserker.svg" alt="berserker Icon"><span>berserker</span></div>
+        <!-- <div class="perk-box" id="bongcloud"><img src="../src/imgs/bongcloud.svg" alt="Bongcloud Icon"><span>Bongcloud</span></div> -->
+        <!-- <div class="perk-box" id="hue-master"><img src="../src/imgs/hue-master.svg" alt="Hue Master Icon"><span>Hue Master</span></div> -->
+        <div class="perk-box" id="gambiteer"><img src="../src/imgs/gambiteer.svg" alt="Gambiteer Icon"><span>Gambiteer</span></div>
+        <div class="perk-box" id="endgame-specialist"><img src="../src/imgs/endgame-specialist.svg" alt="Endgame Specialist Icon"><span>Endgame Specialist</span></div>
+        <div class="perk-box" id="preparation"><img src="../src/imgs/preparation.svg"><span>Preparation</span></div>
+        <!-- <div class="perk-box" id="hot-streak"><img src="../src/imgs/hot-streak.svg" alt="Hot Streak Icon"><span>Hot Streak</span></div> -->
+        <div class="perk-box" id="gladiator"><img src="../src/imgs/gladiator.svg" alt="Gladiator Icon"><span>Gladiator</span></div>
+        <div class="perk-box" id="equalizer"><img src="../src/imgs/equalizer.svg" alt="Equalizer Icon"><span>Equalizer</span></div>
+        <div class="perk-box" id="rivalry"><img src="../src/imgs/rivalry.svg" alt="Rivalry Icon"><span>Rivalry</span></div>
+        <div class="perk-box" id="opportunist"><img src="../src/imgs/opportunist.svg" alt="opportunist icon"><span>Opportunist</span></div>
+        <!-- <div class="perk-box" id="second-wind"><img src="../src/imgs/second-wind.svg" alt="second-wind icon"><span>Second Wind</span></div> -->
+        <div class="perk-box" id="versatility"><img src="../src/imgs/versatility.svg" alt="Versatility Icon"><span>Versatility</span></div>
+        <div class="perk-box" id="knight-moves"><img src="../src/imgs/knight-moves.svg" alt="Knight Moves"><span>Knight Moves</span></div>
+        <div class="perk-box" id="aggression"><img src="../src/imgs/aggression.svg" alt="Aggression"><span>Aggression</span></div>
+        <div class="perk-box" id="kings-gambit"><img src="../src/imgs/kings-gambit.svg" alt="King's Gambit"><span>King's Gambit</span></div>
+    </div>
+    <script>
+        function setLightMode() {
+            document.body.style.background = 'hsl(37, 10%, 92%) linear-gradient(to bottom, hsl(37, 12%, 84%), hsl(37, 10%, 92%) 116px) no-repeat';
+        }
+
+        function setDarkMode() {
+            document.body.style.background = 'hsl(37, 10%, 8%) linear-gradient(to bottom, hsl(37, 12%, 16%), hsl(37, 10%, 8%) 116px) no-repeat';
+        }
+
+        function setImageMode() {
+            document.body.style.background = 'url(https://lichess1.org/assets/lifat/background/gallery/bg24.webp) no-repeat center center fixed';
+            document.body.style.backgroundSize = 'cover';
+        }
+    </script>
+</body>
+</html>

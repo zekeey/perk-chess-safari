@@ -1,9 +1,10 @@
-# Perk Chess
+# Perk Chess for Safari
 
-<p>
-  <a href="https://chromewebstore.google.com/detail/perk-chess/kmnkcpafhmjilgloidlakeihdcanllib"><img src=".github/assets/chrome-web-store-badge.png" alt="Available in the Chrome Web Store" height="58"></a>
-  <a href="https://addons.mozilla.org/firefox/addon/perk-chess/"><img src=".github/assets/firefox-addon-badge.svg" alt="Get the add-on for Firefox" height="58"></a>
-</p>
+**Perk Chess for Safari on macOS.** RPG-style progression for [lichess.org](https://lichess.org): win games, earn XP, level up, unlock perks.
+
+This is a Safari-only port of [prefabcode/perk-chess](https://github.com/prefabcode/perk-chess). For Chrome or Firefox, use the original.
+
+[Install](#installation) · [Use](#usage) · [Develop](#development) · [Architecture](docs/ARCHITECTURE.md) · [License](#license)
 
 ## ELO as a system for motivating people to play more Chess. 
 
@@ -54,30 +55,48 @@ There are seven different specializations to choose from, and they are:
 **Randomizer** - For the player who likes to leave their fate to chance. Randomizer shuffles the perk unlock order into a completely random sequence. Don't like the roll you got? You can reroll the order as many times as you like, but only before you've earned any XP in your current run.
 
 
-## Installation For Chrome
+## Installation
 
-1. Clone or download this repository.
-2. Run `npm install` to install project dependencies
-3. Run `npm run build-chrome` to bundle extension assets (you currently have to do this every time you make a change while developing). This step should generate a folder called `build-chrome` in the base of the perk-chess project directory that contains build assets for the chrome browser. 
-4. Navigate to `chrome://extensions` in your chrome browser.
-5. Enable "Developer mode" on the top right corner (if not already enabled).
-6. Click on "Load unpacked" and select the `build-chrome` directory you generated in step 3. 
-7. Navigate to lichess.org, if installed you should see a welcome dialog that explains how Perk Chess works!
+There is no App Store or signed release yet, so you build the app yourself. No Apple Developer account is needed.
 
-## Installation For Firefox
+You need:
 
-Requires Firefox 140 or newer.
+- macOS 13 or newer with Safari 16.4 or newer
+- [Xcode](https://apps.apple.com/app/xcode/id497799835) 16 or newer
+- [Node.js](https://nodejs.org) 20 or newer
 
-1. Clone or download this repository.
-2. Run `npm install` to install project dependencies.
-3. Run `npm run build-moz` to bundle extension assets into a folder called `build-firefox` (re-run this after every change, then click "Reload" on the extension in `about:debugging`).
-4. Navigate to `about:debugging` in Firefox and click "This Firefox".
-5. Click "Load Temporary Add-on..." and select `build-firefox/manifest.json`. Temporary add-ons are removed when Firefox restarts, so repeat this step after restarting.
-6. Navigate to lichess.org, if installed you should see a welcome dialog that explains how Perk Chess works!
+### 1. Build the app
 
-`npm run build-moz` makes a development build, which shows "Development Tools" (Export / Import State) in the settings modal so you can jump to any level for testing.
+```bash
+git clone https://github.com/zekeey/perk-chess-safari.git
+cd perk-chess-safari
+npm ci
+npm run app:release
+```
 
-To publish to addons.mozilla.org, run `npm run package-moz`: it makes a production build and zips it into `dist/perk-chess-<version>-firefox.zip`.
+The app is written to `build/xcode/Build/Products/Release/Perk Chess.app`. Move it to your Applications folder and open it once, so that Safari finds the extension inside it.
+
+### 2. Allow unsigned extensions in Safari
+
+1. In Safari, open **Settings → Advanced** and turn on **Show features for web developers**.
+2. Open the **Developer** tab that appears and turn on **Allow unsigned extensions**.
+
+Safari turns this setting off again every time it quits, so you have to repeat step 2 after restarting Safari. Signing the app with your own Apple Developer certificate avoids this: see [Signing](#signing).
+
+### 3. Turn on Perk Chess
+
+1. In Safari, open **Settings → Extensions** and turn on **Perk Chess**.
+2. Go to [lichess.org](https://lichess.org). Click the Perk Chess icon in the toolbar and choose **Always Allow on This Website**.
+3. Reload the page. A welcome dialog explains how Perk Chess works.
+
+### Troubleshooting
+
+| Problem | Try this |
+| --- | --- |
+| Perk Chess is missing from Safari's Extensions settings | Open `Perk Chess.app` once, then check that **Allow unsigned extensions** is still on. |
+| It is turned on, but nothing changes on lichess | Allow the extension on lichess.org (step 3), then reload the page. |
+| It worked yesterday and is gone today | Safari was restarted. Turn on **Allow unsigned extensions** again. |
+| Wins give no XP | Sign in to lichess. XP is only awarded to signed-in players. |
 
 ## Usage
 
@@ -85,23 +104,43 @@ To publish to addons.mozilla.org, run `npm run package-moz`: it makes a producti
 
 2. Once you have selected your specialization and perks, go play some games! When you win, you'll now earn XP points! Once you have accumulated 100 XP points in level 1, you will level up to level 2 (and unlock a new perk!). The goal of Perk Chess is to beat all 15 levels within your selected specialization.
 
-### File Structure
+## Development
 
-- `content_scripts/*.js`: Contains extension logic for all functionality within Perk Chess.
-- `imgs/*.svg`: contains image assets used throughout the project. 
-- `background-{browser}.js`: Handles the browser action click to open the settings modal.
-- `content.js`: Entry point for the project. 
-- `settings.html`: This is the extension settings modal (accessable by clicking the Perk-Chess browser extension icon).
-- `perks.html`: This is the perk selection modal. 
-- `customStyles.css`: Style file for the extension.
-- `moz-manifest.json`: Firefox add-on manifest file.
-- `chrome-manifest.json`: Chrome extension manifest file.
-- `build.js`: Contains logic for gathering extension assets and bundling them to `build-chrome` and `build-firefox` directories. 
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Bundles the web extension into `build/extension/` |
+| `npm run watch` | The same, again after every change to the source |
+| `npm run app` | Builds the web extension and a Debug app around it |
+| `npm run app:release` | Builds a Release app, without the development tools |
+| `npm run test:webkit` | Loads the built extension into WebKit and checks that it works (macOS 15.4+) |
 
-## Contributing
+After a change, run `npm run app`, open the app from `build/xcode/Build/Products/Debug/`, and reload lichess. You can also open `safari/Perk Chess.xcodeproj` in Xcode and press Run, but run `npm run build` first: Xcode packages the files in `build/extension/` and does not create them.
 
-Feel free to submit issues or pull requests if you have suggestions or improvements.
+Debug builds show **Development Tools** in the settings dialog. Export State and Import State let you jump to any level.
+
+To debug the page, use **Develop → Show Web Inspector** in Safari and pick the Perk Chess content script. The background page is under **Develop → Web Extension Background Content**.
+
+### Signing
+
+Set your team ID to sign with your own certificate:
+
+```bash
+DEVELOPMENT_TEAM=ABCDE12345 npm run app:release
+```
+
+### Project layout
+
+| Path | Contents |
+| --- | --- |
+| `src/` | The web extension: manifest, background page, content script, styles, images |
+| `src/content_scripts/` | All Perk Chess logic, one module per concern |
+| `safari/` | The Xcode project and the small Mac app that carries the extension |
+| `scripts/` | Build and test scripts |
+| `tests/` | Automated tests |
+| `tools/` | Scratch pages for development, not shipped |
+
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the parts work together.
 
 ## License
 
-This project is licensed under the GPL-3.0 License.
+GPL-3.0, like the original. See [LICENSE.md](LICENSE.md). Perk Chess was created by [prefabcode](https://github.com/prefabcode); this repository contains a modified version.

@@ -1,23 +1,32 @@
 {
-  "name": "perk-chess",
+  "name": "perk-chess-safari",
   "version": "2.0.6",
-  "description": "",
-  "main": "background.js",
-  "scripts": {
-    "build": "node build.js",
-    "build-chrome": "node build.js chrome",
-    "build-moz": "node build.js firefox",
-    "build-prod": "NODE_ENV=production node build.js",
-    "package-moz": "NODE_ENV=production node build.js firefox && mkdir -p dist && rm -f dist/perk-chess-$npm_package_version-firefox.zip && cd build-firefox && zip -r -X -q ../dist/perk-chess-$npm_package_version-firefox.zip . -x '.*' '*/.*' '*.zip'",
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "private": true,
+  "description": "Perk Chess for Safari on macOS: RPG-style progression for lichess.org",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zekeey/perk-chess-safari.git"
   },
-  "author": "",
-  "license": "ISC",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:prod": "node scripts/build.mjs --production",
+    "watch": "node scripts/build.mjs --watch",
+    "app": "scripts/build-app.sh Debug",
+    "app:release": "scripts/build-app.sh Release",
+    "test:webkit": "scripts/test-webkit.sh"
+  },
   "dependencies": {
     "@mliebelt/pgn-parser": "^1.4.15",
     "chess.js": "^1.0.0-beta.8",
-    "esbuild": "0.23.0",
     "tippy.js": "^6.3.7",
     "toastify-js": "^1.12.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }
