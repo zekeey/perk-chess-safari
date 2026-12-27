@@ -1,0 +1,30 @@
+name: Bug report
+description: Something in Perk Chess for Safari does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Perk Chess (Safari → Settings → Extensions), Safari and macOS.
+      placeholder: Perk Chess 2.0.6, Safari 27.3, macOS 27.3
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Link to the game
+      description: If it is about XP or a perk, and you do not mind sharing it.
+  - type: textarea
+    id: console
+    attributes:
+      label: Console output
+      description: From Safari's Web Inspector, if you can. It contains your lichess username.
+      render: text

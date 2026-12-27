@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest an idea for Perk Chess for Safari
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        New perks and game rules are best suggested to the
+        [original project](https://github.com/prefabcode/perk-chess), so that every browser gets them.
+        Anything that would help a player during a game will not be added.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like, and why?
+    validations:
+      required: true

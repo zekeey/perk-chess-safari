@@ -268,7 +268,7 @@ export const fetchGameStream = async (playingId, userColor) => {
 
 /** Resolves true, and stores the game ID, if the open page is a game being played by the user. */
 export const isPlayingGame = () => {
-  return new Promise((resolve, reject) => {
+  return new Promise((resolve) => {
     const userName = getUsername();
     if (!userName) {
       console.log("User tag not found");
