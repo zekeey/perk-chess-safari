@@ -14,6 +14,8 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before changing how things fit
 npm ci                 # install dependencies
 npm run build          # bundle src/ into build/extension/
 npm run app            # build, then wrap it in a Debug app with Xcode
+npm run lint           # ESLint
+npm test               # unit tests
 npm run test:webkit    # load build/extension into WebKit and check it (macOS 15.4+)
 ```
 
@@ -28,6 +30,10 @@ npm run test:webkit    # load build/extension into WebKit and check it (macOS 15
 - The version is set in `package.json`. Update `MARKETING_VERSION` in the Xcode project to match.
 - Never change the bundle identifiers: Safari ties the player's saved progress to them.
 - Keep file names under `src/` as they are upstream, so that upstream fixes can be merged.
+
+## Workflow
+
+Follow [CONTRIBUTING.md](CONTRIBUTING.md): branch from `master`, one topic per pull request, a test for every fix, and a line in `CHANGELOG.md` for anything a player would notice. Pull requests go to zekeey/perk-chess-safari, not to the upstream repository.
 
 ## Comments
 

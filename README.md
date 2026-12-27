@@ -4,7 +4,7 @@
 
 This is a Safari-only port of [prefabcode/perk-chess](https://github.com/prefabcode/perk-chess). For Chrome or Firefox, use the original.
 
-[Install](#installation) · [Use](#usage) · [Develop](#development) · [Architecture](docs/ARCHITECTURE.md) · [License](#license)
+[Install](#installation) · [Use](#usage) · [Develop](#development) · [Architecture](docs/ARCHITECTURE.md) · [Contribute](#contributing) · [License](#license)
 
 ## ELO as a system for motivating people to play more Chess. 
 
@@ -63,7 +63,7 @@ You need:
 
 - macOS 13 or newer with Safari 16.4 or newer
 - [Xcode](https://apps.apple.com/app/xcode/id497799835) 16 or newer
-- [Node.js](https://nodejs.org) 20 or newer
+- [Node.js](https://nodejs.org) 24 or newer
 
 ### 1. Build the app
 
@@ -112,6 +112,8 @@ Safari turns this setting off again every time it quits, so you have to repeat s
 | `npm run watch` | The same, again after every change to the source |
 | `npm run app` | Builds the web extension and a Debug app around it |
 | `npm run app:release` | Builds a Release app, without the development tools |
+| `npm run lint` | Checks the code with ESLint |
+| `npm test` | Runs the unit tests |
 | `npm run test:webkit` | Loads the built extension into WebKit and checks that it works (macOS 15.4+) |
 
 After a change, run `npm run app`, open the app from `build/xcode/Build/Products/Debug/`, and reload lichess. You can also open `safari/Perk Chess.xcodeproj` in Xcode and press Run, but run `npm run build` first: Xcode packages the files in `build/extension/` and does not create them.
@@ -140,6 +142,10 @@ DEVELOPMENT_TEAM=ABCDE12345 npm run app:release
 | `tools/` | Scratch pages for development, not shipped |
 
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the parts work together.
+
+## Contributing
+
+Bug reports and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) describes how changes are made, and [CHANGELOG.md](CHANGELOG.md) lists what has changed.
 
 ## License
 
