@@ -1,0 +1,412 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		9EC000000000000000000100 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 9EC000000000000000000200 /* manifest.json */; };
+		9EC000000000000000000101 /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = 9EC000000000000000000201 /* background.js */; };
+		9EC000000000000000000102 /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = 9EC000000000000000000202 /* content.js */; };
+		9EC000000000000000000103 /* customStyles.css in Resources */ = {isa = PBXBuildFile; fileRef = 9EC000000000000000000203 /* customStyles.css */; };
+		9EC000000000000000000104 /* toastify.css in Resources */ = {isa = PBXBuildFile; fileRef = 9EC000000000000000000204 /* toastify.css */; };
+		9EC000000000000000000105 /* tippy.css in Resources */ = {isa = PBXBuildFile; fileRef = 9EC000000000000000000205 /* tippy.css */; };
+		9EC000000000000000000106 /* imgs in Resources */ = {isa = PBXBuildFile; fileRef = 9EC000000000000000000206 /* imgs */; };
+		9EC000000000000000000120 /* Perk Chess Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9EC000000000000000000011 /* Perk Chess Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9EC000000000000000000030 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9EC000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9EC000000000000000000021;
+			remoteInfo = "Perk Chess Extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		9EC000000000000000000043 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				9EC000000000000000000120 /* Perk Chess Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		9EC000000000000000000010 /* Perk Chess.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Perk Chess.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		9EC000000000000000000011 /* Perk Chess Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Perk Chess Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		9EC000000000000000000200 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
+		9EC000000000000000000201 /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = background.js; sourceTree = "<group>"; };
+		9EC000000000000000000202 /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = content.js; sourceTree = "<group>"; };
+		9EC000000000000000000203 /* customStyles.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = customStyles.css; sourceTree = "<group>"; };
+		9EC000000000000000000204 /* toastify.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = toastify.css; sourceTree = "<group>"; };
+		9EC000000000000000000205 /* tippy.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = tippy.css; sourceTree = "<group>"; };
+		9EC000000000000000000206 /* imgs */ = {isa = PBXFileReference; lastKnownFileType = folder; path = imgs; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		9EC000000000000000000052 /* Exceptions for "Perk Chess Extension" folder in "Perk Chess Extension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 9EC000000000000000000021 /* Perk Chess Extension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		9EC000000000000000000050 /* Perk Chess */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Perk Chess";
+			sourceTree = "<group>";
+		};
+		9EC000000000000000000051 /* Perk Chess Extension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				9EC000000000000000000052 /* Exceptions for "Perk Chess Extension" folder in "Perk Chess Extension" target */,
+			);
+			path = "Perk Chess Extension";
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXGroup section */
+		9EC000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				9EC000000000000000000050 /* Perk Chess */,
+				9EC000000000000000000051 /* Perk Chess Extension */,
+				9EC000000000000000000004 /* Web Extension (run npm run build) */,
+				9EC000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9EC000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9EC000000000000000000010 /* Perk Chess.app */,
+				9EC000000000000000000011 /* Perk Chess Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9EC000000000000000000004 /* Web Extension (run npm run build) */ = {
+			isa = PBXGroup;
+			children = (
+				9EC000000000000000000200 /* manifest.json */,
+				9EC000000000000000000201 /* background.js */,
+				9EC000000000000000000202 /* content.js */,
+				9EC000000000000000000203 /* customStyles.css */,
+				9EC000000000000000000204 /* toastify.css */,
+				9EC000000000000000000205 /* tippy.css */,
+				9EC000000000000000000206 /* imgs */,
+			);
+			name = "Web Extension (run npm run build)";
+			path = ../build/extension;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9EC000000000000000000020 /* Perk Chess */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9EC000000000000000000060 /* Build configuration list for PBXNativeTarget "Perk Chess" */;
+			buildPhases = (
+				9EC000000000000000000040 /* Sources */,
+				9EC000000000000000000041 /* Frameworks */,
+				9EC000000000000000000042 /* Resources */,
+				9EC000000000000000000043 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9EC000000000000000000031 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				9EC000000000000000000050 /* Perk Chess */,
+			);
+			name = "Perk Chess";
+			productName = "Perk Chess";
+			productReference = 9EC000000000000000000010 /* Perk Chess.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9EC000000000000000000021 /* Perk Chess Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9EC000000000000000000061 /* Build configuration list for PBXNativeTarget "Perk Chess Extension" */;
+			buildPhases = (
+				9EC000000000000000000044 /* Sources */,
+				9EC000000000000000000045 /* Frameworks */,
+				9EC000000000000000000046 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				9EC000000000000000000051 /* Perk Chess Extension */,
+			);
+			name = "Perk Chess Extension";
+			productName = "Perk Chess Extension";
+			productReference = 9EC000000000000000000011 /* Perk Chess Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9EC000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 9EC000000000000000000062 /* Build configuration list for PBXProject "Perk Chess" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 9EC000000000000000000002;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9EC000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9EC000000000000000000020 /* Perk Chess */,
+				9EC000000000000000000021 /* Perk Chess Extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9EC000000000000000000042 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9EC000000000000000000046 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9EC000000000000000000100 /* manifest.json in Resources */,
+				9EC000000000000000000101 /* background.js in Resources */,
+				9EC000000000000000000102 /* content.js in Resources */,
+				9EC000000000000000000103 /* customStyles.css in Resources */,
+				9EC000000000000000000104 /* toastify.css in Resources */,
+				9EC000000000000000000105 /* tippy.css in Resources */,
+				9EC000000000000000000106 /* imgs in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		9EC000000000000000000041 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9EC000000000000000000045 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9EC000000000000000000040 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9EC000000000000000000044 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9EC000000000000000000031 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9EC000000000000000000021 /* Perk Chess Extension */;
+			targetProxy = 9EC000000000000000000030 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		9EC000000000000000000070 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 2.0.6;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		9EC000000000000000000071 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 2.0.6;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		9EC000000000000000000072 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Sandbox.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.board-games";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.zekeey.perk-chess";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		9EC000000000000000000073 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Sandbox.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.board-games";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.zekeey.perk-chess";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		9EC000000000000000000074 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Sandbox.entitlements;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Perk Chess Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Perk Chess";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.zekeey.perk-chess.Extension";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		9EC000000000000000000075 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Sandbox.entitlements;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Perk Chess Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Perk Chess";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.zekeey.perk-chess.Extension";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9EC000000000000000000060 /* Build configuration list for PBXNativeTarget "Perk Chess" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9EC000000000000000000072 /* Debug */,
+				9EC000000000000000000073 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9EC000000000000000000061 /* Build configuration list for PBXNativeTarget "Perk Chess Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9EC000000000000000000074 /* Debug */,
+				9EC000000000000000000075 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9EC000000000000000000062 /* Build configuration list for PBXProject "Perk Chess" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9EC000000000000000000070 /* Debug */,
+				9EC000000000000000000071 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9EC000000000000000000001 /* Project object */;
+}
