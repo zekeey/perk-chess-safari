@@ -24,13 +24,19 @@ import {
 } from './constants.js';
 
 
+/**
+ * Unlimited and correspondence games have no clock to derive XP from, so they
+ * count as the shortest classical game, in seconds.
+ */
+const UNTIMED_DURATION = 1500;
+
 /** Base XP for a win: a small random range that grows with the time control. */
 export const getInitialRewardValue = (game) => {
   return new Promise((resolve) => {
-    const timeControl = game.tags.TimeControl.value;
-    const [initialTime, increment] = timeControl.split('+').map(Number);
-
-    const estimatedDuration = initialTime + (40 * increment);
+    const { kind, seconds, increment } = game.tags.TimeControl[0];
+    const estimatedDuration = kind === 'increment'
+      ? seconds + (40 * increment)
+      : UNTIMED_DURATION;
     const bulletDuration = 179;
     const rewardMultiplier = Math.ceil(3.5 * (estimatedDuration / bulletDuration));
     const rewardRange = [rewardMultiplier - 1, rewardMultiplier + 1];

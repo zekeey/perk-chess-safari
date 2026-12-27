@@ -34,6 +34,21 @@ describe('base XP', () => {
   });
 });
 
+describe('a win without a clock', () => {
+  it('is worth as much as the shortest classical game', async () => {
+    const unlimited = game(MOVES, { TimeControl: '-' });
+    expect(await getInitialRewardValue(unlimited))
+      .toEqual(await getInitialRewardValue(game(MOVES, { TimeControl: '1500+0' })));
+  });
+
+  it('keeps the XP already earned', async () => {
+    await setCurrentHue(10);
+    await updateActivePerks('berserker', true);
+    await incrementHue(game(MOVES, { TimeControl: '-' }));
+    expect(await getCurrentHue()).toBe(39);
+  });
+});
+
 describe('winning', () => {
   it('adds XP and updates the XP bar', async () => {
     await setCurrentHue(10);

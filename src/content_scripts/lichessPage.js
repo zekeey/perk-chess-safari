@@ -18,7 +18,8 @@ export const getPlayerColor = (userName) => {
   const playerContainers = document.querySelectorAll('.game__meta__players .player');
   for (const player of playerContainers) {
     const anchor = player.querySelector('a');
-    if (anchor && anchor.href.includes(userName)) {
+    // Compare the whole name: "/@/anna2" also contains "anna".
+    if (anchor?.pathname.split('/').pop().toLowerCase() === userName.toLowerCase()) {
       return player.classList.contains('black') ? 'black' : 'white';
     }
   }

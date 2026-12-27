@@ -52,6 +52,22 @@ export function showPerkToast(perkId, message) {
   }).showToast();
 }
 
+/** Yields the board as FEN after each move, from the game's own starting position. */
+function* replay(game) {
+  const chess = new Chess(game.tags.FEN);
+  for (const move of game.moves) {
+    try {
+      chess.move(move.notation.notation);
+    } catch {
+      // chess.js cannot castle from Chess960 squares. The rest of the game cannot be
+      // replayed, but that must not cost the player the XP for the win.
+      console.log(`Cannot replay the game past ${move.notation.notation}`);
+      return;
+    }
+    yield chess.fen();
+  }
+}
+
 const calculateRandomBonus = (min, max) => {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 };
@@ -70,7 +86,7 @@ const isBerserkerFulfilled = (userName, game) => {
 
   if (!playerColor) {
       console.error('Player not found in this game.');
-      return;
+      return 0;
   }
 
   console.log(`Player ${userName} is playing as ${playerColor}.`);
@@ -81,7 +97,7 @@ const isBerserkerFulfilled = (userName, game) => {
 
   if (!initialTime) {
       console.error('Time control not found or invalid.');
-      return;
+      return 0;
   }
 
   console.log(`Initial Time: ${initialTime} seconds, Increment: ${increment || 0} seconds`);
@@ -106,7 +122,7 @@ const isBerserkerFulfilled = (userName, game) => {
 
   if (!lastMove || !lastMove.commentDiag || !lastMove.commentDiag.clk) {
       console.error('No valid last move with time information for the player.');
-      return;
+      return 0;
   }
 
   console.log('last move:', lastMove);
@@ -188,7 +204,7 @@ const isBongcloudFulfilled = (userName, game) => {
 
   console.log(`Second Move for ${playerColor}: ${secondMove}`);
 
-  if (secondMove.startsWith('K')) {
+  if (secondMove?.startsWith('K')) {
     console.log('King move detected on move 2. Bongcloud bonus applied');
     const bonus = calculateRandomBonus(1, 2);
     console.log(`Bongcloud bonus points: ${bonus}`);
@@ -249,8 +265,7 @@ const isEndgameSpecialistFulfilled = (game) => {
     console.log('Standard or Chess960 not detected. Endgame Specialist disabled.')
     return 0;
   }
-  const moves = game.moves;
-  if (containsEndgame(moves)) {
+  if (containsEndgame(game)) {
    const bonus = calculateRandomBonus(4, 5);
    console.log(`Endgame bonus points: ${bonus}`);
    const message = `Endgame Specialist: ${bonus} points`;
@@ -300,7 +315,6 @@ const isEqualizerFulfilled = (userName, game) => {
     console.log('Standard or Chess960 not detected. Equalizer disabled.')
     return 0;
   }
-  const chess = new Chess();
   let wasDownInMaterial = false;
 
   const whitePlayer = game.tags.White;
@@ -319,9 +333,7 @@ const isEqualizerFulfilled = (userName, game) => {
       return 0;
   }
 
-  for (let i = 0; i < game.moves.length; i++) {
-    chess.move(game.moves[i].notation.notation);
-    const fen = chess.fen();
+  for (const fen of replay(game)) {
     const materialBalance = calculateMaterialBalanceFromFEN(fen, playerColor);
 
     if (materialBalance < 0) {
@@ -358,8 +370,6 @@ const isOpportunistFulfilled = (userName, game) => {
     console.log('Standard or Chess960 not detected. Opportunist disabled.')
     return 0;
   }
-  
-  const chess = new Chess();
   let wasUpInMaterial = false;
 
   const whitePlayer = game.tags.White;
@@ -378,9 +388,7 @@ const isOpportunistFulfilled = (userName, game) => {
       return 0;
   }
 
-  for (let i = 0; i < game.moves.length; i++) {
-    chess.move(game.moves[i].notation.notation);
-    const fen = chess.fen();
+  for (const fen of replay(game)) {
     const materialBalance = calculateMaterialBalanceFromFEN(fen, playerColor);
 
     if (materialBalance > 0) {
@@ -547,19 +555,15 @@ const calculateMaterialBalanceFromFEN = (fen, playerColor) => {
   return playerColor === 'white' ? pieceCount.white - pieceCount.black : pieceCount.black - pieceCount.white;
 };
 
-const containsEndgame = (moves) => {
-  const chess = new Chess();
-  
-  console.log("Checking endgame condition for moves:");
-  return moves.some((move) => {
-      chess.move(move.notation.notation);
-      const fen = chess.fen();
-      const material = calculateEndgameMaterialFromFEN(fen);
-      if (material.white <= 13 && material.black <= 13) {
-          console.log("Endgame condition met.");
-          return true;
-      }
-  });
+const containsEndgame = (game) => {
+  for (const fen of replay(game)) {
+    const material = calculateEndgameMaterialFromFEN(fen);
+    if (material.white <= 13 && material.black <= 13) {
+      console.log("Endgame condition met.");
+      return true;
+    }
+  }
+  return false;
 };
 
 /** Total bonus XP for a win: the active perks plus the always-on ones. */
