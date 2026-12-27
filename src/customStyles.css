@@ -1,5 +1,8 @@
 /* lichess page hooks: keep in sync with content_scripts/lichessPage.js */
 
+/* The board stays hidden until updateHueRotateStyle() reveals it, so lichess's own
+   board does not flash before ours. This file is injected at document_start. */
+
 .sub.board .selector,
 .sub.board .reset,
 .sub.board .list,

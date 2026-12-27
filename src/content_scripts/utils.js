@@ -4,6 +4,7 @@ export const sleep = (milliseconds) => {
   return new Promise(resolve => setTimeout(resolve, milliseconds));
 };
 
+/** Shuffles the perks (Fisher-Yates) and pairs them with the unlock levels. */
 export const generateRandomUnlockOrder = () => {
   const ids = PERK_METADATA.map(perk => perk.id);
   for (let i = ids.length - 1; i > 0; i--) {

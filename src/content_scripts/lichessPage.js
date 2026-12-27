@@ -1,3 +1,10 @@
+/**
+ * The only module that knows lichess's markup. When lichess changes its DOM, the
+ * fix belongs here (and in the "lichess page hooks" block of customStyles.css).
+ *
+ * Lookups return null or false when an element is missing, so that callers can
+ * skip a feature instead of failing.
+ */
 export const BOARD_SELECTOR = 'cg-board';
 export const BOARD_2D_SELECTOR = 'body .is2d.is2d cg-board';
 export const ANALYSIS_CLOCK_CLASS = 'analyse__clock';
@@ -25,6 +32,7 @@ export const getAnalysisBoard = () => document.querySelector('.analyse__board.ma
 
 export const areRatingsHidden = () => document.body.classList.contains('no-rating');
 
+/** Inserts an element before the header buttons. Returns false if there is no header. */
 export const mountInHeader = (element) => {
   const header = document.querySelector('header');
   if (!header) return false;

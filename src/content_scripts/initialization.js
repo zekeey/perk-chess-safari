@@ -1,14 +1,23 @@
+/** Startup: first-run onboarding, update handling, and page-change detection. */
 import {
   updateProgressBar,
   updateHueRotateStyle,
-  updateBoardStyle
+  updateBoardStyle,
+  listenForToolbarClicks
 } from './uiUpdates.js';
 import { checkUrlAndStartMonitoring, stopGameStream } from './gameMonitoring.js';
+import { CURRENT_VERSION } from './constants.js';
 import {
-  browser, 
-  CURRENT_VERSION 
-} from './constants.js';
-import { getCompletedBoards, getCurrentHue, setCompletedBoards, setCurrentHue, setSelectedUnlockOrder } from './storageManagement.js';
+  getCompletedBoards,
+  getCurrentHue,
+  getInitialized,
+  getStoredVersion,
+  resetTransientStateForVersion,
+  setCompletedBoards,
+  setCurrentHue,
+  setInitialized,
+  setSelectedUnlockOrder,
+} from './storageManagement.js';
 
 function createOnboardingModal() {
   const dialog = document.createElement('dialog');
@@ -58,22 +67,20 @@ function createOnboardingModal() {
 }
 
 
+/** Runs once per install: shows the welcome modal and seeds a new game. */
 export const initializeExtension = async () => {
   console.log("initializeExtension: Initializing perk-chess...");
   createOnboardingModal();
   await setCompletedBoards(0);
   await setCurrentHue(0);
   await setSelectedUnlockOrder(0);
-
-  return new Promise((resolve) => {
-    browser.storage.local.set({ initialized: true }, () => {
-      resolve();
-    });
-  });
+  await setInitialized(true);
 };
 
+/** Runs on every lichess page load. */
 export const init = async () => {
   console.log("Init: Running Perk-Chess...");
+  listenForToolbarClicks();
 
   await checkIfInitialized();
   await versionCheck();
@@ -96,6 +103,8 @@ export const init = async () => {
   await checkUrlAndStartMonitoring();
   let currentUrl = window.location.href;
 
+  // lichess swaps pages without a full load, and a content script cannot see the
+  // page's own pushState calls, so watch the URL instead.
   setInterval(() => {
     if (currentUrl !== window.location.href) {
       currentUrl = window.location.href;
@@ -105,34 +114,15 @@ export const init = async () => {
 };
 
 const checkIfInitialized = async () => {
-  return new Promise((resolve) => {
-    browser.storage.local.get(['initialized'], async (result) => {
-      if (!result.initialized) {
-        await initializeExtension();
-      } 
-      resolve();
-    });
-  })
-}
+  if (!(await getInitialized())) {
+    await initializeExtension();
+  }
+};
 
+/** Perk rules can change between releases, so an update clears per-run perk state. */
 const versionCheck = async () => {
-  return new Promise((resolve) => {
-    browser.storage.local.get(['version'], async (result) => {
-      if (!result.version || result.version !== CURRENT_VERSION) {
-        console.log(`versionCheck: incorrect version detected, setting new version: ${CURRENT_VERSION} and running update logic`);
-        await browser.storage.local.set(
-          {
-            activePerks: [],
-            gladiatorLossBuffer: 1,
-            allowGladiatorPerkRemoval: true,
-            playedOpenings: [],
-            winningStreak: 0,
-            preparationStatus: false,
-            version: CURRENT_VERSION,
-          }
-        );
-      }
-      resolve();
-    });
-  });
-}
+  if ((await getStoredVersion()) !== CURRENT_VERSION) {
+    console.log(`versionCheck: updating stored version to ${CURRENT_VERSION}`);
+    await resetTransientStateForVersion(CURRENT_VERSION);
+  }
+};

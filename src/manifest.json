@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Perk Chess",
+  "description": "Adds Call of Duty–inspired gamification to lichess.org: XP points, Levels, Perks, Specializations, and Prestige.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Perk Chess Settings",
+    "default_icon": {
+      "16": "imgs/huelogo16.png",
+      "48": "imgs/huelogo48.png",
+      "128": "imgs/huelogo128.png"
+    }
+  },
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+  "icons": {
+    "16": "imgs/huelogo16.png",
+    "48": "imgs/huelogo48.png",
+    "128": "imgs/huelogo128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://lichess.org/*"],
+      "css": ["customStyles.css", "toastify.css", "tippy.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://lichess.org/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["imgs/*"],
+      "matches": ["https://lichess.org/*"]
+    }
+  ],
+  "browser_specific_settings": {
+    "safari": {
+      "strict_min_version": "16.4"
+    }
+  }
+}

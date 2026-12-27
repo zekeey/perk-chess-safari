@@ -1,3 +1,10 @@
+/**
+ * Watches the player's current game and scores it when it ends.
+ *
+ * Results come from lichess's public API, never from the board on the page:
+ *   users/status -> is this my game?  stream/games -> has it ended?
+ *   game/export  -> the PGN that wins, losses and perks are judged on.
+ */
 import { incrementHue } from "./rewardCalculation.js";
 import { applyGladiatorPenalty } from "./rewardCalculation.js";
 import {
@@ -42,6 +49,7 @@ export const getUserColor = () => {
   return color;
 };
 
+/** Compares the PGN result with the player's color. A draw is neither. */
 export const checkForWinOrLoss = (userColor, game) => {
   console.log("Checking for win or loss using PGN data...");
   const result = { win: false, loss: false };
@@ -58,6 +66,7 @@ export const checkForWinOrLoss = (userColor, game) => {
   return result;
 };
 
+/** Downloads and parses the watched game's PGN, or returns null on failure. */
 export const fetchParsedGame = async () => {
   const playingId = await getPlayingId();
   if (!playingId) {
@@ -92,6 +101,7 @@ const STREAM_RATE_LIMIT_DELAY_MS = 60000;
 
 let activeStream = null;
 
+/** Closes the open game stream, if any, freeing its lichess stream slot. */
 export const stopGameStream = () => {
   activeStream?.controller.abort();
   activeStream = null;
@@ -198,6 +208,10 @@ const readUntilGameFinished = async (response, userColor) => {
   }
 };
 
+/**
+ * Follows a game until it finishes, reconnecting with backoff if the stream
+ * drops. At most one stream is open per tab: lichess limits them per IP address.
+ */
 export const fetchGameStream = async (playingId, userColor) => {
   if (activeStream?.playingId === playingId) {
     console.log('FetchGameStream: already watching this game');
@@ -244,13 +258,15 @@ export const fetchGameStream = async (playingId, userColor) => {
     retryDelay = Math.min(retryDelay * 2, STREAM_MAX_RETRY_DELAY_MS);
   }
 
-  // reader.cancel() alone can leave the connection open in Firefox, still holding one of lichess's per-IP stream slots.
+  // The reader stops at the final event, but the connection stays open and keeps
+  // holding one of lichess's per-IP stream slots until it is aborted.
   controller.abort();
   if (activeStream?.controller === controller) {
     activeStream = null;
   }
 };
 
+/** Resolves true, and stores the game ID, if the open page is a game being played by the user. */
 export const isPlayingGame = () => {
   return new Promise((resolve, reject) => {
     const userName = getUsername();
@@ -305,6 +321,7 @@ export const monitorGame = async () => {
   fetchGameStream(playingId, userColor);
 };
 
+/** Starts whatever the current page needs: game monitoring, the Preparation timer, or neither. */
 export const checkUrlAndStartMonitoring = async () => {
   const activePerks = await getActivePerks();
   if (getGameIdFromPath()) {

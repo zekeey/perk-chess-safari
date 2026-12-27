@@ -1,4 +1,6 @@
+/** Constants shared by the content script modules. */
 
+/** Piece values used to compare material, in pawns. */
 export const materialValues = {
   'Q': 9,
   'R': 5,
@@ -7,6 +9,7 @@ export const materialValues = {
   'P': 1
 };
 
+/** Seconds of analysis the Preparation perk asks for. */
 export const PREPARATION_TIME = 300;
 
 export const TIPS = [
@@ -17,6 +20,7 @@ export const TIPS = [
   "Beating all 15 levels of Perk Chess unlocks Specializations and Prestige mode."
 ];
 
+/** Board image for each completedBoards value (zero-based level). */
 export const BOARD_LEVEL_MAP = {
   0: 'imgs/boards/level-1.png',
   1: 'imgs/boards/level-2.jpg',
@@ -35,13 +39,16 @@ export const BOARD_LEVEL_MAP = {
   14: 'imgs/boards/level-15.png',
 };
 
-
-export const browser = typeof chrome !== "undefined" ? chrome : browser;
+/** Safari's WebExtension API. Promise-based, so never pass it callbacks. */
+export const browser = globalThis.browser;
 
 export const MAX_PERKS = 2;
 
+/** Finishing this level awards prestige and starts again from level 1. */
 export const LEVEL_CAP = 15;
 
-export const CURRENT_VERSION = '2.0.6';
+/** Injected from package.json by scripts/build.mjs. */
+export const CURRENT_VERSION = __VERSION__;
 
+/** XP lost when the Gladiator perk runs out of tolerated losses. */
 export const GLADIATOR_PENALTY = 35;

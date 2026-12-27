@@ -1,3 +1,7 @@
+/**
+ * The bonus engine. Each is...Fulfilled function checks one perk against the
+ * finished game's PGN, shows a toast if it was earned, and returns the bonus XP.
+ */
 import { Chess } from 'chess.js'
 import {
   getActivePerks, 
@@ -12,6 +16,7 @@ import { materialValues, browser } from "./constants.js";
 import Toastify from 'toastify-js';
 import { getUsername, areRatingsHidden } from './lichessPage.js';
 
+/** Shows a toast in the perk's colors. */
 export function showPerkToast(perkId, message) {
   const gradientMap = {
     'berserker': 'linear-gradient(to right, #8b0000, #ff0000)',
@@ -557,6 +562,7 @@ const containsEndgame = (moves) => {
   });
 };
 
+/** Total bonus XP for a win: the active perks plus the always-on ones. */
 export const calculatePerkBonuses = async (initialIncrementValue, gameType, game) => {
   let bonus = 0;
   const userName = getUsername();

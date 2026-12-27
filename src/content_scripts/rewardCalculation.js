@@ -1,3 +1,4 @@
+/** Turns a won game into XP, and XP into levels and prestige. */
 import {
   updateProgressBar,
   updateHueRotateStyle,
@@ -23,6 +24,7 @@ import {
 } from './constants.js';
 
 
+/** Base XP for a win: a small random range that grows with the time control. */
 export const getInitialRewardValue = (game) => {
   return new Promise((resolve) => {
     const timeControl = game.tags.TimeControl.value;
@@ -54,6 +56,7 @@ ${incrementValue}`);
   });
 };
 
+/** Awards XP for a won game, then levels up or awards prestige if it crosses 100. */
 export const incrementHue = async (game) => {
   let { incrementValue, gameType } = await getInitialRewardValue(game);
   console.log(`incrementHue: initial increment value ${incrementValue}`);
@@ -84,6 +87,7 @@ export const incrementHue = async (game) => {
   await updateProgressBar();
 }
 
+/** Takes XP away after a Gladiator loss, never dropping below 0. */
 export const applyGladiatorPenalty = async () => {
   let updatedHue = await getCurrentHue() - GLADIATOR_PENALTY;
   if (updatedHue < 0) updatedHue = 0;
@@ -99,7 +103,7 @@ const cleanupPerkStateOnLevelUp = async () => {
   if (activePerks.includes('gladiator')) {
     await resetGladiatorLossBuffer();
     await setAllowGladiatorPerkRemoval(true);
-    updateActivePerks('gladiator', false);
+    await updateActivePerks('gladiator', false);
   }
   await setPlayedOpenings([]);
   await updateProgressBar();

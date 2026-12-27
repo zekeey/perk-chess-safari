@@ -1,3 +1,5 @@
+/** Perk definitions and the order in which each specialization unlocks them. */
+
 export const PERK_MARKUP_TEMPLATE = "<div class='perk-box' id='{internalName}-perk' data-tippy-content='' data-tippy-content-original='{description}' data-unlock-level='{unlockLevel}'><img src='' id='{internalName}-icon'><span>{displayName}</span></div>"
 
 export const PERK_METADATA = [
@@ -75,10 +77,12 @@ export const PERK_METADATA = [
   },
 ]
 
+/** Dropdown value of the Randomizer, which has a generated order instead of a fixed one. */
 export const RANDOMIZER_INDEX = 6;
 
 export const RANDOMIZER_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13];
 
+/** One entry per specialization, indexed by selectedUnlockOrder: perk id -> unlock level. */
 export const PERK_UNLOCK_ORDERS = [
   // Strategist  
   [
