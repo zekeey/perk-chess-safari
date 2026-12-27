@@ -61,6 +61,8 @@ describe('perk bonuses', () => {
 
   it('Endgame Specialist needs little material on both sides', async () => {
     expect(await bonusWith('endgame-specialist', game(OPEN_GAME))).toBe(0);
+    const rookEnding = { FEN: 'r3k3/8/8/8/8/8/8/R3K3 w - - 0 1', SetUp: '1' };
+    expect(await bonusWith('endgame-specialist', game('1. Ra7 Rb8', rookEnding))).toBe(4);
   });
 
   it('Hypermodern needs three moves without a pawn on a central square', async () => {
@@ -101,6 +103,36 @@ describe('perk bonuses', () => {
     expect(await bonusWith('versatility', game(OPEN_GAME))).toBe(1);
     expect(await bonusWith('versatility', game(OPEN_GAME))).toBe(0);
     expect(await getPlayedOpenings()).toEqual(['Italian Game']);
+  });
+
+  it('Berserker gives nothing for a game without a clock', async () => {
+    expect(await bonusWith('berserker', game(OPEN_GAME, { TimeControl: '-' }))).toBe(0);
+  });
+
+  it('scores games that end before the second move', async () => {
+    expect(await bonusWith(null, game('1. e4'))).toBe(0);
+    const asBlack = { White: 'opponent', Black: 'tester', Result: '0-1' };
+    expect(await bonusWith(null, game('1. e4 e5 2. Nf3', asBlack))).toBe(0);
+  });
+
+  describe('in Chess960', () => {
+    const tags = {
+      Variant: 'Chess960',
+      FEN: 'rnbkqbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBKQBNR w KQkq - 0 1',
+      SetUp: '1',
+    };
+
+    it('replays the game from its own starting position', async () => {
+      // Qe3 is only legal because the queen starts on e1.
+      const wonGame = game('1. e4 d5 2. Qe3 dxe4 3. Nc3 Nf6', tags);
+      expect(await bonusWith('equalizer', wonGame)).toBe(4);
+    });
+
+    it.each(['equalizer', 'opportunist', 'endgame-specialist'])(
+      '%s ignores moves after castling that chess.js cannot replay', async (perk) => {
+        const wonGame = game('1. Nf3 Nf6 2. g3 g6 3. Bg2 Bg7 4. O-O O-O', tags);
+        expect(await bonusWith(perk, wonGame)).toBe(0);
+      });
   });
 
   it('always rewards win streaks, hidden ratings and an early king move', async () => {
